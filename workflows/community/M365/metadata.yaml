@@ -1,0 +1,9 @@
+metadata_details:
+  purpose: "Allows to perform actions after analyst validation on ingested M365 alerts created from the rules/Custom Rules platforms"
+  trigger_type: "manual"
+  integration_dependency: "M365 alerte ingestion / M365 logs ingestion"
+  expected_actions_per_run: "~5"
+  human_in_the_loop: "yes"
+  required_products: "EDR, HyperAutomation, AI SIEM"
+  tags: ["M365", "workflow", "XDR", "AISIEM"]
+  version: "v1.1"

@@ -4,11 +4,12 @@
 
 ---
 
-## Important Note 
+## Important Note
 
 Sentinel-One AI-SIEM repository is a community-driven, open source project designed to streamline the deployment and use of the SentinelOne's AI SIEM. While not a formal SentinelOne product, Sentinel-One AI-SIEM repository is maintained by SentinelOne and supported in partnership with the open source developer community.
 
-## Why this repository exists  
+## Why this repository exists
+
 * Unite scattered content and eliminate “hunt‑the‑snippet” time for engineers and customers.  
 * Enforce automated quality gates so every artifact is production‑ready.  
 * Foster an open ecosystem where field teams, partners, and customers co‑create knowledge objects.
@@ -16,7 +17,8 @@ Sentinel-One AI-SIEM repository is a community-driven, open source project desig
 ---
 
 ## Repository layout
-```
+
+```text
 ai-siem/                # AI SIEM core structure (255+ components)
   ├── dashboards/      # Visualizations (79 dashboards with metadata)
   │   └── community/   # Community-contributed dashboards
@@ -33,26 +35,27 @@ ai-siem/                # AI SIEM core structure (255+ components)
 ---
 
 ## Quick start
+
 1. **Clone** the repo and select the folder that matches your use‑case.  
 2. **Import** dashboards (`*.conf`) or rules (`*.conf`) into your Singularity console.  
 3. **Choose** between community parsers or official SentinelOne marketplace parsers.  
 4. **Deploy** parsers using the included metadata.yaml for proper configuration.  
 5. *(Optional)* run `make install` or `make validate` to lint and prep local changes.
 
-
 ---
 
-## Contribution guide ##
+## Contribution guide
+
 1. Fork the repo and create a feature branch.  
 2. Name files `vendor-usecase-vX.Y.<ext>` (e.g., `zscaler_http_access-v1.0.s1ql`) and add a matching `metadata.yaml`.  
 3. Include or update sample logs under `tests/fixtures`.  
 4. Open a Pull Request – CI will run secret scanning and CodeReview.  
 5. At least one owner review is required before merge.
 
-
 ---
 
 ## Automation & quality gates
+
 | Stage        | What it does                                                                        |
 |--------------|-------------------------------------------------------------------------------------|
 | Security     | Secret scanning & CodeQL                                                            |
@@ -61,11 +64,13 @@ ai-siem/                # AI SIEM core structure (255+ components)
 ---
 
 ## Community recognition
+
 Quarterly awards for **Top Contributor**, **Most Interesting Use‑Case**, and **Best Dashboard** keep momentum high. All merged PRs count toward the public leaderboard—watch the PartnerOne newsletter for shout‑outs!
 
 ---
 
 ## Roadmap & KPIs
+
 * **MVP v1.0** public launch at OneCon.  
 * ≥ 200 GitHub ⭐ stars, 30 external PRs, and 40 % tenant adoption within the first 12 months.  
 * Continuous sprint cadence with KPI reviews every quarter.
@@ -73,6 +78,7 @@ Quarterly awards for **Top Contributor**, **Most Interesting Use‑Case**,
 ---
 
 ## License
+
 Released under the **GNU Affero General Public License v3.0 (AGPL-3.0)** – ensuring that all modifications and network use remain open source. See the [LICENSE](LICENSE) file for details.
 
 ---
@@ -80,18 +86,23 @@ Released under the **GNU Affero General Public License v3.0 (AGPL-3.0)** – ens
 ## Monitors Installation Guide
 
 ### Dataset Agent Integration
+
 The monitors directory contains Python scripts for use with the Dataset Agent:
-- **log_gen.py** - Generate test logs for various vendor formats (Cisco, Windows DNS)
-- **maxmind.py** - MaxMind GeoIP enrichment for IP addresses
-- **powerquerymonitor.py** - PowerQuery monitoring capabilities
+
+* **log_gen.py** - Generate test logs for various vendor formats (Cisco, Windows DNS)
+* **maxmind.py** - MaxMind GeoIP enrichment for IP addresses
+* **powerquerymonitor.py** - PowerQuery monitoring capabilities
 
 ### Installation Steps
+
 1. Copy monitor files to Dataset Agent directory:
+
    ```bash
    cp monitors/*.py /usr/share/scalyr-agent-2/py/scalyr_agent/builtin_monitors/
    ```
 
 2. Configure the agent by editing `/etc/scalyr-agent-2/agent.log`:
+
    ```json
    monitors: [
      {
@@ -106,6 +117,7 @@ The monitors directory contains Python scripts for use with the Dataset Agent:
    ```
 
 3. Start the Dataset Agent:
+
    ```bash
    scalyr-agent-2 start
    ```
@@ -113,8 +125,8 @@ The monitors directory contains Python scripts for use with the Dataset Agent:
 ---
 
 ## Getting help
-Open an issue. Office hours TBD based on requests.
 
+Open an issue. Office hours TBD based on requests.
 
 ```yaml
 ## Metadata requirements per configuration type:
