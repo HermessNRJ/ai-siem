@@ -35,3 +35,17 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Claude-specific files #
+########################
+CLAUDE.md
+.claude/
+*.claude
+.cursorrules
+.claude-config
+
+# Local documentation #
+#######################
+LOCAL_*.md
+LOCAL_*.txt
+*_LOCAL_ONLY.*
